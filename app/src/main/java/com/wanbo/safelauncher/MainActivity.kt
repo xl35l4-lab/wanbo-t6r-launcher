@@ -85,7 +85,7 @@ class MainActivity : Activity() {
         row(body,"快捷工具",listOf(tile("系統設定"){safeStart(Intent(Settings.ACTION_SETTINGS))},tile("更換背景"){backgroundMenu()},tile("原廠桌面"){safeStart(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))}),64)
         row(body,"所有應用程式",apps.map { a -> tile(a.loadLabel(packageManager).toString(),a){launch(a)} },100)
         root.addView(ScrollView(this).apply { isFocusable=false; addView(body) },LinearLayout.LayoutParams(-1,0,1f))
-        root.addView(label("V0.2 測試版 • Home 返回原廠桌面 • 返回鍵離開",13f))
+        root.addView(label("V${packageManager.getPackageInfo(packageName, 0).versionName} • Home 返回原廠桌面 • 返回鍵離開",13f))
         setContentView(frame)
     }
     private fun safeStart(intent: Intent) { try { startActivity(intent) } catch(e: Exception){toast("無法開啟，請使用原廠桌面")} }
