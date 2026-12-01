@@ -116,7 +116,20 @@ class MainActivity : Activity() {
         AlertDialog.Builder(this)
             .setTitle("系統設定")
             .setItems(items) { _, index ->
-                safeStart(Intent(actions[index]))
+                if (actions[index] == Settings.ACTION_BLUETOOTH_SETTINGS) {
+                    try {
+                        startActivity(
+                            Intent().setClassName(
+                                "com.android.tv.settings",
+                                "com.android.tv.settings.accessories.AddAccessoryActivity"
+                            )
+                        )
+                    } catch (e: Exception) {
+                        safeStart(Intent(actions[index]))
+                    }
+                } else {
+                    safeStart(Intent(actions[index]))
+                }
             }
             .setNegativeButton("取消", null)
             .show()
